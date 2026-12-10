@@ -20,7 +20,7 @@ import { adminUrl, playerUrl } from '../helpers/urls'
  *     the same reservation is enabled.
  *  3. Admin force-cancels it and its status becomes "canceled".
  */
-const NOW_IN_WINDOW = '2026-10-16T18:00:00'
+const NOW_IN_WINDOW = '2026-10-19T18:00:00'
 
 test('player cancel is blocked inside the window; admin can still force-cancel', async ({ page }) => {
   // ── Step 1: Player sees a disabled Cancel button ──────────────────────────

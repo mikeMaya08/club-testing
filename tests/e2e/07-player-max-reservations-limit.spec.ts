@@ -58,6 +58,12 @@ test('player is blocked from booking when max active reservations is reached', a
     page.locator('[data-testid="toast"][data-kind="error"]')
   ).toBeVisible()
 
+  // The rejected booking leaves the modal open (it only closes on success or SLOT_TAKEN);
+  // close it with its X button so it no longer covers the navigation links.
+  await expect(page.getByTestId('booking-modal')).toBeVisible()
+  await page.getByTestId('booking-modal-close').click()
+  await expect(page.getByTestId('booking-modal')).toBeHidden()
+
   // Navigate back to Upcoming; count must not have increased
   await player.goToReservations()
   await player.selectTab('upcoming')

@@ -20,13 +20,18 @@ import { playerUrl } from '../helpers/urls'
 test('player is blocked from booking when max active reservations is reached', async ({ page }) => {
   const player = new PlayerPage(page)
 
-  // ── Step 1: Set up with demo seed — player-1 has 2 upcoming booked reservations ──
-  await page.goto(playerUrl('reservations', { seed: 'demo', as: 'player-1', reset: true }))
+  // ── Step 1: Set up with the "full" seed — player-7 holds several future booked reservations ──
+  // (The demo seed gives player-1 a random number of future bookings, so it cannot
+  // guarantee the limit is already reached.)
+  await page.goto(playerUrl('reservations', { seed: 'full', as: 'player-7', reset: true }))
 
   await player.selectTab('upcoming')
 
-  // Confirm at least 2 upcoming booked reservations exist for this player
-  const upcomingRows = player.reservationRows('upcoming')
+  // Confirm at least 2 upcoming booked reservations exist for this player.
+  // Count only the reservation rows (testid "reservation-res-<n>"): the generic
+  // PlayerPage.reservationRows() prefix also matches each row's court/when/status/price
+  // child elements, which would inflate the count.
+  const upcomingRows = page.getByTestId('upcoming-list').locator('[data-testid^="reservation-res-"]')
   const count = await upcomingRows.count()
   expect(count).toBeGreaterThanOrEqual(2)
 

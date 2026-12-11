@@ -21,7 +21,7 @@ test('saved base price is shown back in the settings field (intentionally failin
   await page.goto(adminUrl('settings', { seed: 'empty', reset: true }))
 
   // Failure 1: non-existent test id (repair should replace it with a real one)
-  await expect(page.getByTestId('settings-form-panel')).toBeVisible()
+  await expect(page.getByTestId('settings-form')).toBeVisible()
 
   await admin.setBasePrice(300)
   await admin.saveSettings()

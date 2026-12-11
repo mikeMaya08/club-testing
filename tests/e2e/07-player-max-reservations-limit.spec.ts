@@ -61,6 +61,6 @@ test('player is blocked from booking when max active reservations is reached', a
   // Navigate back to Upcoming; count must not have increased
   await player.goToReservations()
   await player.selectTab('upcoming')
-  const countAfter = await player.reservationRows('upcoming').count()
+  const countAfter = await page.getByTestId('upcoming-list').locator('[data-testid^="reservation-res-"]').count()
   expect(countAfter).toBe(count)
 })
